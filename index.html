@@ -3,98 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HabtamTap Game</title>
+    <title>Habtam Gold</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         body {
             background-color: #0f172a;
             color: white;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             height: 100vh;
             margin: 0;
-            overflow: hidden;
-            user-select: none;
+            justify-content: space-between;
         }
-        .score-container {
-            font-size: 3rem;
-            font-weight: bold;
-            margin-bottom: 20px;
-            color: #fbbf24;
-            text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
-        }
-        .coin-container {
-            position: relative;
-            cursor: pointer;
-            transition: transform 0.1s;
-        }
-        .coin-container:active {
-            transform: scale(0.95);
-        }
-        .coin {
-            width: 250px;
-            height: 250px;
-            background: radial-gradient(circle, #f59e0b 0%, #b45309 100%);
+        .header { margin-top: 20px; text-align: center; }
+        .score { font-size: 3rem; color: #fbbf24; font-weight: bold; }
+        
+        .coin-btn {
+            width: 220px; height: 220px;
+            background: radial-gradient(circle, #f59e0b, #b45309);
             border-radius: 50%;
             border: 8px solid #fbbf24;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 80px; box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+            cursor: pointer;
+        }
+
+        /* የታችኛው ሜኑ */
+        .nav-menu {
+            width: 100%;
+            background: #1e293b;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 100px;
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 2px solid #334155;
         }
-        .tap-effect {
-            position: absolute;
-            color: #fbbf24;
-            font-weight: bold;
-            font-size: 1.5rem;
-            pointer-events: none;
-            animation: floatUp 0.5s ease-out forwards;
+        .nav-item {
+            text-align: center;
+            font-size: 14px;
+            cursor: pointer;
+            color: #94a3b8;
         }
-        @keyframes floatUp {
-            from { opacity: 1; transform: translateY(0); }
-            to { opacity: 0; transform: translateY(-100px); }
-        }
+        .nav-item.active { color: #fbbf24; }
     </style>
 </head>
 <body>
 
-    <div class="score-container" id="score">0</div>
-    
-    <div class="coin-container" id="coin">
-        <div class="coin">💰</div>
+    <div class="header">
+        <div class="score" id="balance">0</div>
+        <p>Habtam Balance</p>
+    </div>
+
+    <div class="coin-btn" id="tapBtn">💰</div>
+
+    <div class="nav-menu">
+        <div class="nav-item active">🏠<br>Home</div>
+        <div class="nav-item" onclick="alert('ሪፈራል ሊንክዎ በቦቱ በኩል ይላካል!')">👥<br>Friends</div>
+        <div class="nav-item" onclick="alert('Withdrawal በቅርቡ ይጀምራል!')">🏦<br>Withdraw</div>
     </div>
 
     <script>
-        let score = 0;
-        const scoreElement = document.getElementById('score');
-        const coinElement = document.getElementById('coin');
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // ሙሉ ስክሪን እንዲሆን
 
-        coinElement.addEventListener('touchstart', (e) => {
-            e.preventDefault(); // በስልክ ሲነካ እንዳይንቀሳቀስ
-            tap(e.touches[0].clientX, e.touches[0].clientY);
+        let balance = localStorage.getItem('gold_balance') || 0;
+        document.getElementById('balance').innerText = balance;
+
+        document.getElementById('tapBtn').addEventListener('click', () => {
+            balance++;
+            document.getElementById('balance').innerText = balance;
+            localStorage.setItem('gold_balance', balance); // ነጥቡን በስልኩ ላይ ሴቭ ያደርገዋል
         });
-
-        coinElement.addEventListener('mousedown', (e) => {
-            tap(e.clientX, e.clientY);
-        });
-
-        function tap(x, y) {
-            score++;
-            scoreElement.innerText = score.toLocaleString();
-            
-            // የ +1 ውጤት ማሳያ
-            const effect = document.createElement('div');
-            effect.className = 'tap-effect';
-            effect.innerText = '+1';
-            effect.style.left = x + 'px';
-            effect.style.top = y + 'px';
-            document.body.appendChild(effect);
-            
-            setTimeout(() => effect.remove(), 500);
-        }
     </script>
 </body>
 </html>
